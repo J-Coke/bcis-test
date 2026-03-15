@@ -1,0 +1,14 @@
+import polars as pl
+from src.bcis_exercise.epc_analysis import filter_epc_to_sample_postcodes
+
+
+def epc_main() -> None:
+    df_postcodes = pl.read_csv("postcodes_100k.csv")
+    df_epc = pl.read_csv("epc_subset.csv")
+
+    print(f"Postcodes: {df_postcodes.head()}")
+    print(f"EPC: {df_epc.head()}")
+
+
+if __name__ == "__main__":
+    epc_main()
