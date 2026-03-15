@@ -7,6 +7,9 @@ def test_parse_timers():
 def test_example_after_1_days():
     assert simulate_surveys([2, 4, 3, 1, 3], 1) == 5
 
+def test_example_after_2_days():
+    assert simulate_surveys([2, 4, 3, 1, 3], 2) == 6
+
 def test_example_after_18_days():
     assert simulate_surveys([2, 4, 3, 1, 3], 18) == 21
 
