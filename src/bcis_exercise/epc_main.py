@@ -8,9 +8,9 @@ def epc_main() -> None:
 
     filtered_df = filter_epc_to_sample_postcodes(df_epc, df_postcodes)
 
-    print(f"Postcodes: {df_postcodes.head()}")
-    print(f"EPC: {df_epc.head()}")
-    print(f"Filtered: {filtered_df}")
+    top_outcodes = get_top_outcodes_by_epc_count(filtered_df)
+
+    print(f"Part 1: Top outcode by EPC record count: {top_outcodes}")
 
 
 if __name__ == "__main__":
