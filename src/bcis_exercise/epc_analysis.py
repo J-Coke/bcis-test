@@ -22,3 +22,10 @@ def get_top_outcodes_by_epc_count(filtered_epc: pl.DataFrame) -> pl.DataFrame:
         .sort("epc_record_count", descending=True)
         .head(10)
     )
+
+def get_valid_habitable_room_records(filtered_epc: pl.DataFrame) -> pl.DataFrame:
+    df_with_valid_rooms = filtered_epc.filter(
+        pl.col("NUMBER_HABITABLE_ROOMS").is_not_null()
+        & (pl.col("NUMBER_HABITABLE_ROOMS") > 0)
+    )
+    return df_with_valid_rooms
